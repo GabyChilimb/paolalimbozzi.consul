@@ -92,7 +92,6 @@ const tramos: Tramo[] = [
   {
     voz: { src: "v2.wav", desde: 10.5, hasta: 10.5 + 14 * PULSO, texto: "", subtitulos: false },
     tomas: [{ clip: "v2", desde: 10.5, dur: 5.4, mov: "in" }, { foto: "50", mov: "in" }],
-    titulo: { lineas: [{ t: "¡Golazo!", estilo: "serifNeon", tam: 170 }], y: 760, at: 5.0, dur: 3.4 },
   },
   f("65", 8, { mov: "in" }, { lineas: [{ t: "Gracias por", estilo: "fuerte", tam: 84 }, { t: "tantos goles", estilo: "serifNeon", tam: 130 }], y: 1250, at: 0.6, dur: 4.2 }),
 ];
