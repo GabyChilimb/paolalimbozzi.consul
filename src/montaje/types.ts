@@ -41,11 +41,15 @@ export type Tramo = {
 export type MontajeConfig = {
   id: string;
   titulo: string; // nombre de archivo
-  handle: string;
+  handle: string; // vacío: sin cabecera ni usuario (videos que no son de la marca)
+  carpeta?: string; // carpeta en public/ con fotos/, clips/ y musica/ (por defecto "montaje")
+  tamanos?: Record<string, [number, number]>; // tamaños de las fotos de esa carpeta
+  transicion?: "barrido" | "suave"; // barrido lateral con motion blur, o fundido encadenado
+  efectos?: boolean; // barridos y golpes de sonido (por defecto sí)
   acento: string; // color neón principal
   acento2: string; // segundo color
   tramos: Tramo[];
-  cierre: { lineas: Linea[]; sub?: string };
+  cierre: { lineas: Linea[]; sub?: string; insignia?: string }; // insignia: texto del círculo (por defecto PL)
   musica: { preset: string; seed: number };
   claves?: string[]; // palabras que se resaltan en los subtítulos
 };

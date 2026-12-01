@@ -72,37 +72,46 @@ const kenBurns = (x: Toma, p: number) => {
   return { s: 1.12, tx: (m === "izq" ? 1 : -1) * (50 - 100 * p) };
 };
 
-const TomaView: React.FC<{ x: TomaAbs; primera: boolean }> = ({ x, primera }) => {
+// Fundido encadenado: cada toma sigue visible este tiempo debajo de la siguiente.
+const SOLAPE = 0.4;
+
+const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamanos: Record<string, [number, number]>; suave: boolean }> = ({
+  x,
+  primera,
+  carpeta,
+  tamanos,
+  suave,
+}) => {
   const frame = useCurrentFrame();
   const n = x.dur * FPS;
-  const p = frame / n;
+  const p = frame / (n + (suave ? SOLAPE * FPS : 0));
   const dir = x.i % 2 ? 1 : -1;
-  // Entrada y salida con barrido lateral y motion blur.
-  const kIn = primera ? 1 : Math.min(1, frame / 8);
+  // Entrada y salida con barrido lateral y motion blur (o fundido suave encadenado).
+  const kIn = primera ? 1 : Math.min(1, frame / (suave ? SOLAPE * FPS : 8));
   const eIn = 1 - (1 - kIn) ** 3;
-  const kOut = Math.min(1, Math.max(0, (frame - (n - 6)) / 6));
+  const kOut = suave ? 0 : Math.min(1, Math.max(0, (frame - (n - 6)) / 6));
   const eOut = kOut ** 2;
-  const tx = dir * 240 * (1 - eIn) - dir * 240 * eOut;
-  const vel = (1 - eIn) + eOut;
-  const blur = mb("x", vel * 1.4);
+  const tx = suave ? 0 : dir * 240 * (1 - eIn) - dir * 240 * eOut;
+  const vel = suave ? 0 : (1 - eIn) + eOut;
+  const blur = suave ? (kIn < 1 ? ` blur(${(6 * (1 - eIn)).toFixed(1)}px)` : "") : mb("x", vel * 1.4);
   const { s, tx: pan } = kenBurns(x, p);
   const origen = `${(x.foco?.x ?? 0.5) * 100}% ${(x.foco?.y ?? 0.45) * 100}%`;
-  const grade = "contrast(1.06) saturate(1.08)";
+  const grade = suave ? "contrast(1.05) saturate(1.1) brightness(1.07)" : "contrast(1.06) saturate(1.08)";
 
   let contenido: React.ReactNode;
   if (x.clip) {
     contenido = (
       <OffthreadVideo
-        src={staticFile(`montaje/clips/${x.clip}.mp4`)}
+        src={staticFile(`${carpeta}/clips/${x.clip}.mp4`)}
         trimBefore={Math.round((x.desde ?? 0) * FPS)}
         muted
         style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translateX(${pan}px) scale(${s * (1 + 0.04 * (1 - eIn))})`, transformOrigin: origen }}
       />
     );
   } else {
-    const [w, h] = FOTOS[x.foto ?? ""] ?? [1080, 1920];
-    const src = staticFile(`montaje/fotos/${x.foto}.jpg`);
-    const horizontal = w / h > 0.9;
+    const [w, h] = tamanos[x.foto ?? ""] ?? [1080, 1920];
+    const src = staticFile(`${carpeta}/fotos/${x.foto}.jpg`);
+    const horizontal = w / h > 1.15;
     contenido = horizontal ? (
       // Foto horizontal: fondo desenfocado y la foto entera encima.
       <AbsoluteFill>
@@ -127,7 +136,7 @@ const TomaView: React.FC<{ x: TomaAbs; primera: boolean }> = ({ x, primera }) =>
     );
   }
   return (
-    <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${tx}px)`, filter: `${grade}${blur}` }}>
+    <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${tx}px)`, filter: `${grade}${blur}`, opacity: suave ? eIn : 1 }}>
       {contenido}
     </AbsoluteFill>
   );
@@ -267,15 +276,17 @@ const Cierre: React.FC<{ cfg: MontajeConfig; desde: number }> = ({ cfg, desde })
     <AbsoluteFill style={{ opacity: p, background: `radial-gradient(ellipse at 50% 42%, ${cfg.acento}33, #07080C 62%)` }}>
       <div style={{ position: "absolute", top: 520, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${pm})` }}>
         <div style={{ width: 190, height: 190, borderRadius: 95, border: `4px solid ${cfg.acento2}`, boxShadow: `0 0 30px ${cfg.acento2}, inset 0 0 24px ${cfg.acento2}55`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: serif, fontStyle: "italic", fontSize: 80, color: "#FFFFFF", textShadow: `0 0 18px ${cfg.acento2}` }}>
-          PL
+          {cfg.cierre.insignia ?? "PL"}
         </div>
       </div>
       <TituloCinetico tit={tit} acento={cfg.acento} />
       <div style={{ position: "absolute", top: 1290, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, opacity: interpolate(t, [desde + 0.9, desde + 1.3], [0, 1], clamp) }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, background: "#FFFFFF", color: "#0A0B10", fontFamily: bold, fontWeight: 700, fontSize: 38, padding: "16px 30px", borderRadius: 60 }}>
-          <InstagramGlyph size={36} color="#0A0B10" />
-          {cfg.handle}
-        </div>
+        {cfg.handle && (
+          <div style={{ display: "flex", alignItems: "center", gap: 14, background: "#FFFFFF", color: "#0A0B10", fontFamily: bold, fontWeight: 700, fontSize: 38, padding: "16px 30px", borderRadius: 60 }}>
+            <InstagramGlyph size={36} color="#0A0B10" />
+            {cfg.handle}
+          </div>
+        )}
         {cfg.cierre.sub && <div style={{ fontFamily: bold, fontWeight: 600, letterSpacing: "0.18em", fontSize: 24, color: cfg.acento2, textTransform: "uppercase" }}>{cfg.cierre.sub}</div>}
       </div>
     </AbsoluteFill>
@@ -297,9 +308,13 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
   }
   // Efectos de sonido (muy suaves): barridos en los cambios de toma, golpe en los títulos.
   const sfx: { at: number; s: string; v: number }[] = [];
-  plan.tomas.forEach((x, i) => i > 0 && sfx.push({ at: Math.max(0, x.from - 0.08), s: i % 2 ? "whoosh" : "swoosh", v: 0.1 }));
-  plan.titulos.forEach((ti) => sfx.push({ at: ti.from, s: "pop", v: 0.13 }));
-  sfx.push({ at: plan.finTomas, s: "sting", v: 0.16 });
+  const carpeta = cfg.carpeta ?? "montaje";
+  const suave = cfg.transicion === "suave";
+  if (cfg.efectos !== false) plan.tomas.forEach((x, i) => i > 0 && sfx.push({ at: Math.max(0, x.from - 0.08), s: i % 2 ? "whoosh" : "swoosh", v: 0.1 }));
+  if (cfg.efectos !== false) {
+    plan.titulos.forEach((ti) => sfx.push({ at: ti.from, s: "pop", v: 0.13 }));
+    sfx.push({ at: plan.finTomas, s: "sting", v: 0.16 });
+  }
   // Música de fondo: baja bastante mientras habla alguien en los clips (con rampas, sin saltos).
   const duck = (tt: number) =>
     plan.voces.reduce((m, v) => {
@@ -311,8 +326,8 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
       <MotionBlurDefs />
       <AbsoluteFill style={{ transform: `scale(${1 + golpe})` }}>
         {plan.tomas.map((x, i) => (
-          <Sequence key={i} from={Math.round(x.from * fps)} durationInFrames={Math.max(1, Math.round(x.dur * fps))} layout="none">
-            <TomaView x={x} primera={i === 0} />
+          <Sequence key={i} from={Math.round(x.from * fps)} durationInFrames={Math.max(1, Math.round((x.dur + (suave && i < plan.tomas.length - 1 ? SOLAPE : 0)) * fps))} layout="none">
+            <TomaView x={x} primera={i === 0} carpeta={carpeta} tamanos={cfg.tamanos ?? FOTOS} suave={suave} />
           </Sequence>
         ))}
       </AbsoluteFill>
@@ -323,7 +338,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
         <TituloCinetico key={i} tit={ti} acento={cfg.acento} />
       ))}
       {t < plan.finTomas && <Subtitulos tl={plan.tl} acento={cfg.acento} claves={cfg.claves ?? []} />}
-      <Cabecera handle={cfg.handle} acento={cfg.acento2} hasta={plan.finTomas} />
+      {cfg.handle && <Cabecera handle={cfg.handle} acento={cfg.acento2} hasta={plan.finTomas} />}
       <Cierre cfg={cfg} desde={plan.finTomas} />
       {/* Sonido */}
       {plan.voces.map((v, i) => {
@@ -335,7 +350,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
         );
       })}
       <Audio
-        src={staticFile(`montaje/musica/${cfg.id}.m4a`)}
+        src={staticFile(`${carpeta}/musica/${cfg.id}.m4a`)}
         volume={(f) => {
           const tt = f / fps;
           const fin = interpolate(tt, [plan.total - 1.2, plan.total], [1, 0], clamp);

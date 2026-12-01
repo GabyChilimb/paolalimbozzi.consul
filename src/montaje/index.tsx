@@ -1,11 +1,12 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
+import { categoria2013 } from "./categoria2013";
 import { MONTAJES } from "./congreso";
 import { Montaje, planificar } from "./Montaje";
 
 export const MontajeCompositions: React.FC = () => (
   <Folder name="Montajes">
-    {MONTAJES.map((cfg) => (
+    {[...MONTAJES, categoria2013].map((cfg) => (
       <Composition
         key={cfg.id}
         id={cfg.id}
