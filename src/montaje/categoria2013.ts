@@ -12,11 +12,6 @@ const f = (foto: string, pulsos: number, extra: Partial<Toma> = {}, titulo?: Tit
   tomas: [{ foto, mov: pulsos >= 4 ? "in" : "out", ...extra }],
   titulo,
 });
-const clip = (nombre: string, desde: number, pulsos: number, titulo?: Titulo): Tramo => ({
-  dur: pulsos * PULSO,
-  tomas: [{ clip: nombre, desde, mov: "in" }],
-  titulo,
-});
 const cap = (a: string, b: string, y = 1180): Titulo => ({ lineas: [{ t: a, estilo: "fuerte", tam: 84 }, { t: b, estilo: "serifNeon", tam: 140 }], y, at: 0.15 });
 
 const tramos: Tramo[] = [
@@ -32,7 +27,6 @@ const tramos: Tramo[] = [
   f("23", 2),
   f("22", 4),
   f("40", 2),
-  f("21", 2),
   f("13", 4),
   f("54", 4),
   // Gol de los más chiquitos: la canción baja y se escucha el grito de la tribuna.
@@ -60,9 +54,7 @@ const tramos: Tramo[] = [
   f("27", 2),
   f("14", 4, {}, cap("Festejos", "en equipo", 700)),
   f("26", 2),
-  f("29", 2),
   f("30", 2),
-  f("33", 2),
   f("32", 2),
   f("35", 2),
   f("38", 4),
@@ -76,7 +68,12 @@ const tramos: Tramo[] = [
   f("45", 4),
   f("41", 2),
   f("47", 4),
-  clip("v1", 6, 4, cap("Cada", "partido", 700)),
+  // Los últimos segundos de este video terminan en gol: se ve la jugada y se escucha el grito.
+  {
+    voz: { src: "v1.wav", desde: 34.2 - 19 * PULSO, hasta: 34.2, texto: "", subtitulos: false },
+    tomas: [{ clip: "v1", desde: 34.2 - 19 * PULSO, mov: "in" }],
+    titulo: { lineas: [{ t: "¡GOOOL!", estilo: "serifNeon", tam: 190 }], y: 760, at: 19 * PULSO - 1.0, dur: 1.6 },
+  },
   // La última temporada
   f("60", 4, {}, cap("La última", "temporada", 1250)),
   f("05", 2),
@@ -86,13 +83,10 @@ const tramos: Tramo[] = [
   f("12", 2),
   f("06", 2),
   f("08", 2),
-  f("09", 2),
   f("15", 2),
   f("48", 4),
-  f("49", 4),
+  f("49", 2),
   f("61", 2),
-  f("62", 2),
-  f("63", 2),
   f("64", 2),
   // El último partido (globos "2013"): la jugada y el festejo, que sigue sobre la foto del equipo.
   {
@@ -100,7 +94,7 @@ const tramos: Tramo[] = [
     tomas: [{ clip: "v2", desde: 10.5, dur: 5.4, mov: "in" }, { foto: "50", mov: "in" }],
     titulo: { lineas: [{ t: "¡Golazo!", estilo: "serifNeon", tam: 170 }], y: 760, at: 5.0, dur: 3.4 },
   },
-  f("65", 10, { mov: "in" }, { lineas: [{ t: "Gracias por", estilo: "fuerte", tam: 84 }, { t: "tantos goles", estilo: "serifNeon", tam: 130 }], y: 1250, at: 0.6, dur: 4.2 }),
+  f("65", 8, { mov: "in" }, { lineas: [{ t: "Gracias por", estilo: "fuerte", tam: 84 }, { t: "tantos goles", estilo: "serifNeon", tam: 130 }], y: 1250, at: 0.6, dur: 4.2 }),
 ];
 
 export const categoria2013: MontajeConfig = {
