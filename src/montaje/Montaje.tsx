@@ -94,9 +94,12 @@ const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamano
   const tx = suave ? 0 : dir * 240 * (1 - eIn) - dir * 240 * eOut;
   const vel = suave ? 0 : (1 - eIn) + eOut;
   const blur = suave ? (kIn < 1 ? ` blur(${(6 * (1 - eIn)).toFixed(1)}px)` : "") : mb("x", vel * 1.4);
-  const { s, tx: pan } = kenBurns(x, p);
+  const kb = kenBurns(x, p);
+  // En el modo suave el movimiento es más leve (fotos viejas, de baja resolución).
+  const s = suave ? 1 + (kb.s - 1) * 0.45 : kb.s;
+  const pan = suave ? kb.tx * 0.5 : kb.tx;
   const origen = `${(x.foco?.x ?? 0.5) * 100}% ${(x.foco?.y ?? 0.45) * 100}%`;
-  const grade = suave ? "contrast(1.05) saturate(1.1) brightness(1.07)" : "contrast(1.06) saturate(1.08)";
+  const grade = suave ? "saturate(1.03)" : "contrast(1.06) saturate(1.08)";
 
   let contenido: React.ReactNode;
   if (x.clip) {
@@ -345,7 +348,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
         const n = Math.round((v.hasta - v.desde) * fps);
         return (
           <Sequence key={`v${i}`} from={Math.round(v.from * fps)} durationInFrames={n} layout="none">
-            <Audio src={staticFile(`montaje/voz/${v.src}`)} trimBefore={Math.round(v.desde * fps)} volume={(f) => Math.min(1, f / 2, (n - f) / 3)} />
+            <Audio src={staticFile(`${carpeta}/voz/${v.src}`)} trimBefore={Math.round(v.desde * fps)} volume={(f) => Math.min(1, f / 2, (n - f) / 3)} />
           </Sequence>
         );
       })}
