@@ -44,7 +44,7 @@ export type MontajeConfig = {
   handle: string; // vacío: sin cabecera ni usuario (videos que no son de la marca)
   carpeta?: string; // carpeta en public/ con fotos/, clips/ y musica/ (por defecto "montaje")
   tamanos?: Record<string, [number, number]>; // tamaños de las fotos de esa carpeta
-  transicion?: "barrido" | "suave"; // barrido lateral con motion blur, o fundido encadenado
+  transicion?: "barrido" | "suave" | "variada"; // barrido con motion blur, fundido encadenado, o una mezcla de entradas
   efectos?: boolean; // barridos y golpes de sonido (por defecto sí)
   acento: string; // color neón principal
   acento2: string; // segundo color

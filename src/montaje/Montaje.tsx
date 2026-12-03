@@ -75,12 +75,37 @@ const kenBurns = (x: Toma, p: number) => {
 // Fundido encadenado: cada toma sigue visible este tiempo debajo de la siguiente.
 const SOLAPE = 0.4;
 
-const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamanos: Record<string, [number, number]>; suave: boolean }> = ({
+// Entradas del modo "variada": se van alternando para que cada cambio de foto sea distinto.
+type Entrada = "fundido" | "zoom" | "barrido" | "iris" | "giro" | "cortina" | "flash";
+const ENTRADAS: Entrada[] = ["zoom", "barrido", "fundido", "iris", "giro", "cortina", "fundido", "flash", "barrido", "zoom", "cortina", "iris"];
+
+const efectoEntrada = (e: Entrada, k: number, dir: number) => {
+  const r = 1 - k;
+  switch (e) {
+    case "zoom":
+      return { opacity: Math.min(1, k * 1.6), transform: `scale(${1 + 0.28 * r})`, filter: r > 0.02 ? ` blur(${(10 * r).toFixed(1)}px)` : "" };
+    case "barrido":
+      return { transform: `translateX(${dir * 1080 * r}px)`, filter: mb("x", r * 1.6) };
+    case "iris":
+      return { clipPath: `circle(${(k * 78).toFixed(1)}% at 50% 45%)` };
+    case "giro":
+      return { opacity: k, transform: `rotate(${dir * 9 * r}deg) scale(${1 + 0.25 * r})`, filter: r > 0.02 ? ` blur(${(5 * r).toFixed(1)}px)` : "" };
+    case "cortina":
+      return { clipPath: dir > 0 ? `inset(0 ${(r * 100).toFixed(1)}% 0 0)` : `inset(0 0 0 ${(r * 100).toFixed(1)}%)` };
+    case "flash":
+      return { flash: r };
+    default:
+      return { opacity: k, filter: r > 0.02 ? ` blur(${(6 * r).toFixed(1)}px)` : "" };
+  }
+};
+
+const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamanos: Record<string, [number, number]>; suave: boolean; variada: boolean }> = ({
   x,
   primera,
   carpeta,
   tamanos,
   suave,
+  variada,
 }) => {
   const frame = useCurrentFrame();
   const n = x.dur * FPS;
@@ -115,7 +140,16 @@ const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamano
     const [w, h] = tamanos[x.foto ?? ""] ?? [1080, 1920];
     const src = staticFile(`${carpeta}/fotos/${x.foto}.jpg`);
     const horizontal = w / h > 1.15;
-    contenido = horizontal ? (
+    // Más alta que la pantalla (p. ej. 9:20): entera, sin cortar cabezas, con fondo desenfocado a los costados.
+    const alta = w / h < 0.5;
+    contenido = alta ? (
+      <AbsoluteFill>
+        <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.5) saturate(1.2)", transform: "scale(1.25)" }} />
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <Img src={src} style={{ height: 1920, width: (1920 * w) / h, objectFit: "cover", boxShadow: "0 0 80px rgba(0,0,0,.6)", transform: `translateX(${pan * 0.3}px) scale(${1 + (s - 1) * 0.5})` }} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    ) : horizontal ? (
       // Foto horizontal: fondo desenfocado y la foto entera encima.
       <AbsoluteFill>
         <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.45) saturate(1.2)", transform: "scale(1.25)" }} />
@@ -136,6 +170,16 @@ const TomaView: React.FC<{ x: TomaAbs; primera: boolean; carpeta: string; tamano
       </AbsoluteFill>
     ) : (
       <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translateX(${pan}px) scale(${s})`, transformOrigin: origen }} />
+    );
+  }
+  if (variada) {
+    const ef = primera ? {} : efectoEntrada(ENTRADAS[x.i % ENTRADAS.length], eIn, dir);
+    const { flash, filter: efFiltro, ...estilo } = ef as { flash?: number; filter?: string } & React.CSSProperties;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", ...estilo, filter: `${grade}${efFiltro ?? ""}` }}>
+        {contenido}
+        {flash !== undefined && flash > 0.01 && <AbsoluteFill style={{ background: "#FFFFFF", opacity: flash * 0.85 }} />}
+      </AbsoluteFill>
     );
   }
   return (
@@ -312,7 +356,8 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
   // Efectos de sonido (muy suaves): barridos en los cambios de toma, golpe en los títulos.
   const sfx: { at: number; s: string; v: number }[] = [];
   const carpeta = cfg.carpeta ?? "montaje";
-  const suave = cfg.transicion === "suave";
+  const variada = cfg.transicion === "variada";
+  const suave = cfg.transicion === "suave" || variada;
   if (cfg.efectos !== false) plan.tomas.forEach((x, i) => i > 0 && sfx.push({ at: Math.max(0, x.from - 0.08), s: i % 2 ? "whoosh" : "swoosh", v: 0.1 }));
   if (cfg.efectos !== false) {
     plan.titulos.forEach((ti) => sfx.push({ at: ti.from, s: "pop", v: 0.13 }));
@@ -330,7 +375,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
       <AbsoluteFill style={{ transform: `scale(${1 + golpe})` }}>
         {plan.tomas.map((x, i) => (
           <Sequence key={i} from={Math.round(x.from * fps)} durationInFrames={Math.max(1, Math.round((x.dur + (suave && i < plan.tomas.length - 1 ? SOLAPE : 0)) * fps))} layout="none">
-            <TomaView x={x} primera={i === 0} carpeta={carpeta} tamanos={cfg.tamanos ?? FOTOS} suave={suave} />
+            <TomaView x={x} primera={i === 0} carpeta={carpeta} tamanos={cfg.tamanos ?? FOTOS} suave={suave} variada={variada} />
           </Sequence>
         ))}
       </AbsoluteFill>

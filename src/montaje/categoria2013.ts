@@ -7,9 +7,12 @@ import { MontajeConfig, Titulo, Toma, Tramo } from "./types";
 const PULSO = 60 / 95.7;
 const PRIMER_PULSO = 0.49;
 
+// Los movimientos de cámara van rotando para que cada foto se mueva distinto.
+const MOVS: Toma["mov"][] = ["in", "izq", "out", "der"];
+let nMov = 0;
 const f = (foto: string, pulsos: number, extra: Partial<Toma> = {}, titulo?: Titulo): Tramo => ({
   dur: pulsos * PULSO,
-  tomas: [{ foto, mov: pulsos >= 4 ? "in" : "out", ...extra }],
+  tomas: [{ foto, mov: MOVS[nMov++ % MOVS.length], ...extra }],
   titulo,
 });
 const cap = (a: string, b: string, y = 1180): Titulo => ({ lineas: [{ t: a, estilo: "fuerte", tam: 84 }, { t: b, estilo: "serifNeon", tam: 140 }], y, at: 0.15 });
@@ -29,9 +32,9 @@ const tramos: Tramo[] = [
   f("40", 2),
   f("13", 4),
   f("54", 4),
-  // Gol de los más chiquitos: la canción baja y se escucha el grito de la tribuna.
+  // Gol de los más chiquitos: sin el sonido del video, solo la canción.
   {
-    voz: { src: "v3.wav", desde: 9.0, hasta: 9.0 + 11 * PULSO, texto: "", subtitulos: false },
+    dur: 11 * PULSO,
     tomas: [{ clip: "v3", desde: 9.0, mov: "in" }],
     titulo: { lineas: [{ t: "El primer", estilo: "fuerte", tam: 84 }, { t: "¡GOL!", estilo: "serifNeon", tam: 200 }], y: 700, at: 3.9, dur: 2.9 },
   },
@@ -68,9 +71,9 @@ const tramos: Tramo[] = [
   f("45", 4),
   f("41", 2),
   f("47", 4),
-  // Los últimos segundos de este video terminan en gol: se ve la jugada y se escucha el grito.
+  // Los últimos segundos de este video terminan en gol: se ve la jugada (sin el sonido del video).
   {
-    voz: { src: "v1.wav", desde: 34.2 - 19 * PULSO, hasta: 34.2, texto: "", subtitulos: false },
+    dur: 19 * PULSO,
     tomas: [{ clip: "v1", desde: 34.2 - 19 * PULSO, mov: "in" }],
     titulo: { lineas: [{ t: "¡GOOOL!", estilo: "serifNeon", tam: 190 }], y: 760, at: 19 * PULSO - 1.0, dur: 1.6 },
   },
@@ -90,7 +93,7 @@ const tramos: Tramo[] = [
   f("64", 2),
   // El último partido (globos "2013"): la jugada y el festejo, que sigue sobre la foto del equipo.
   {
-    voz: { src: "v2.wav", desde: 10.5, hasta: 10.5 + 14 * PULSO, texto: "", subtitulos: false },
+    dur: 14 * PULSO,
     tomas: [{ clip: "v2", desde: 10.5, dur: 5.4, mov: "in" }, { foto: "50", mov: "in" }],
   },
   f("65", 8, { mov: "in" }, { lineas: [{ t: "Gracias por", estilo: "fuerte", tam: 84 }, { t: "tantos goles", estilo: "serifNeon", tam: 130 }], y: 1250, at: 0.6, dur: 4.2 }),
@@ -102,7 +105,7 @@ export const categoria2013: MontajeConfig = {
   handle: "",
   carpeta: "nenes",
   tamanos: FOTOS_NENES,
-  transicion: "suave",
+  transicion: "variada",
   efectos: false,
   acento: "#4FC3FF",
   acento2: "#FFFFFF",
