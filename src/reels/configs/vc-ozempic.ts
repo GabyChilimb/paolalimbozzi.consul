@@ -77,7 +77,7 @@ export const vcOzempic: ReelConfig = {
     },
     { kind: "quote", at: { word: "sostén" }, parts: ["Sostén médico ", { em: "para no perder frescura" }] },
   ],
-  cta: { at: { word: "Notaste" }, kicker: "¿Notaste cambios?", button: "CONTAME" },
+  cta: { at: { word: "rostro" }, kicker: "¿Notaste cambios?", button: "CONTAME" },
   end: { parts: ["Bajar de peso ", { em: "sin perder frescura" }, "."] },
   music: { preset: "luminoso", seed: 84 },
 };
