@@ -1078,7 +1078,7 @@ export const Reel: React.FC<{ cfg: ReelConfig }> = ({ cfg }) => {
     hiders.some((w) => t >= w.from && t <= w.to) || (look.captions === "pop" && !!cfg.cta && t >= r.ctaAt);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <Soundtrack voice={`reels/${cfg.dir}/voz.wav`} music={`reels/${cfg.dir}/musica.m4a`} segments={r.tl.SEGMENTS} events={buildSfx(cfg, look, r)} sfxDir="sfx2" />
+      <Soundtrack voice={`reels/${cfg.dir}/voz.wav`} music={`reels/${cfg.dir}/${cfg.musicFile ?? "musica.m4a"}`} segments={r.tl.SEGMENTS} events={buildSfx(cfg, look, r)} sfxDir="sfx2" />
       {look.motionBlur && <MotionBlurDefs />}
       <TalkingHead cfg={cfg} look={look} emphasis={emphasis} />
       {r.brolls.map((b, i) => (

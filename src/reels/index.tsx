@@ -27,10 +27,19 @@ import { diploOdonto } from "./configs/diplo-odonto";
 import { consul5b } from "./configs/consul-5b";
 import { academyCongresoBrasil } from "./configs/academy-congreso-brasil";
 import { academyCongresoDia2 } from "./configs/academy-congreso-dia2";
+import { vcFiestas, vcFiestasB } from "./configs/vc-fiestas";
+import { vcOjeras, vcOjerasB } from "./configs/vc-ojeras";
+import { vcCuello, vcCuelloB } from "./configs/vc-cuello";
+import { vcOzempic, vcOzempicB } from "./configs/vc-ozempic";
+import { vcMedico, vcMedicoB } from "./configs/vc-medico";
+import { vcDisolver, vcDisolverB } from "./configs/vc-disolver";
+import { vcSurco, vcSurcoB } from "./configs/vc-surco";
+import { acActualizarse, acActualizarseB } from "./configs/ac-actualizarse";
+import { acPreparado, acPreparadoB } from "./configs/ac-preparado";
 import { END_HOLD, Reel } from "./engine/Reel";
 import { ReelConfig } from "./engine/types";
 
-export const REELS: ReelConfig[] = [consul1, consul2, consul3, consul4, consul5, consul6, consul7, consul8, bruja, miedoArrugas, halloween, academyFullFace, academyLabios, academyRinomodelacion, academyTecnica, academyAntesDeIniciar, academyContraccion, academyMentoniano, academyFosaTemporal, academyMascara, diploMedicina, diploOdonto, consul5b, academyCongresoBrasil, academyCongresoDia2];
+export const REELS: ReelConfig[] = [consul1, consul2, consul3, consul4, consul5, consul6, consul7, consul8, bruja, miedoArrugas, halloween, academyFullFace, academyLabios, academyRinomodelacion, academyTecnica, academyAntesDeIniciar, academyContraccion, academyMentoniano, academyFosaTemporal, academyMascara, diploMedicina, diploOdonto, consul5b, academyCongresoBrasil, academyCongresoDia2, vcFiestas, vcFiestasB, vcOjeras, vcOjerasB, vcCuello, vcCuelloB, vcOzempic, vcOzempicB, vcMedico, vcMedicoB, vcDisolver, vcDisolverB, vcSurco, vcSurcoB, acActualizarse, acActualizarseB, acPreparado, acPreparadoB];
 
 const ReelById: React.FC<{ id: string }> = ({ id }) => <Reel cfg={REELS.find((r) => r.id === id)!} />;
 

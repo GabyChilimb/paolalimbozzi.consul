@@ -57,4 +57,5 @@ export type ReelConfig = {
   cta?: { at: Anchor; kicker: string; button: string; sub?: string };
   end: { parts: Part[]; sub?: string };
   music: { preset: string; seed?: number };
+  musicFile?: string; // archivo de música en la carpeta del reel (por defecto musica.m4a)
 };
