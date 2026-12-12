@@ -397,6 +397,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
           </Sequence>
         );
       })}
+      {cfg.musica && (
       <Audio
         src={staticFile(`${carpeta}/musica/${cfg.id}.m4a`)}
         volume={(f) => {
@@ -405,6 +406,7 @@ export const Montaje: React.FC<{ cfg: MontajeConfig }> = ({ cfg }) => {
           return (1.0 - 0.82 * duck(tt)) * fin;
         }}
       />
+      )}
       {sfx.map((e, i) => (
         <Sequence key={`s${i}`} from={Math.round(e.at * fps)} durationInFrames={Math.round(3 * fps)} layout="none">
           <Audio src={staticFile(`sfx2/${e.s}.wav`)} volume={e.v} />

@@ -50,6 +50,6 @@ export type MontajeConfig = {
   acento2: string; // segundo color
   tramos: Tramo[];
   cierre: { lineas: Linea[]; sub?: string; insignia?: string }; // insignia: texto del círculo (por defecto PL)
-  musica: { preset: string; seed: number };
+  musica?: { preset: string; seed: number }; // sin música: el video sale solo con voces y efectos
   claves?: string[]; // palabras que se resaltan en los subtítulos
 };
