@@ -155,4 +155,44 @@ export const colacion: MontajeConfig = {
   cierre: { lineas: [{ t: "Diplomatura en", estilo: "fuerte", tam: 64 }, { t: "Medicina Estética", estilo: "serifNeon", tam: 104 }], sub: "Universidad Kennedy · 2026" },
 };
 
-export const KENNEDY = [practicosDia1, practicosDia3, discurso, colacion];
+// El discurso de Paola en el acto (selección de frases, con subtítulos y sin música).
+// pv01_20 es el video del atril recortado desde el segundo 20 del original; pv01.wav es el audio completo.
+const pao = (desde: number, hasta: number, texto: string, foco: { x: number; y: number }, corte?: { toma: any; en: number; dur: number }) => {
+  const clip = (d: number, dur?: number) => ({ clip: "pv01_20", desde: d - 20, foco, mov: "in" as const, ...(dur ? { dur } : {}) });
+  const tomas = corte
+    ? [clip(desde, corte.en), { ...corte.toma, dur: corte.dur }, clip(desde + corte.en + corte.dur)]
+    : [clip(desde)];
+  return { voz: { src: "pv01.wav", desde, hasta, texto }, tomas };
+};
+const f1 = { x: 0.55, y: 0.36 };
+const f2 = { x: 0.6, y: 0.1 };
+const f3 = { x: 0.68, y: 0 };
+export const discursoPaola: MontajeConfig = {
+  ...base,
+  id: "KennedyDiscursoPaola",
+  titulo: "kennedy-discurso-de-paola",
+  tramos: [
+    {
+      ...pao(23.95, 28.85, "Porque hoy no estamos hablando simplemente de una diplomatura: hoy estamos haciendo historia.", f1),
+      titulo: { lineas: [{ t: "Mi", estilo: "fuerte", tam: 96 }, { t: "discurso", estilo: "serifNeon", tam: 180 }], y: 1150, at: 0.1, dur: 2.6 },
+    },
+    pao(29.5, 34.6, "Ustedes son la primera camada de Medicina Estética de la Universidad Kennedy.", f1),
+    pao(35.25, 43.05, "Los primeros en confiar y acompañarme en este proyecto, que nació de un gran sueño y que hoy se convirtió en una maravillosa realidad.", f1),
+    pao(43.75, 48.75, "Durante estos meses fuimos más que docentes y alumnos: construimos una pequeña familia.", f1, { toma: { foto: "a01", mov: "in", foco: { x: 0.5, y: 0.4 } }, en: 2.0, dur: 2.4 }),
+    pao(69.55, 73.85, "Cada uno, con su personalidad, hizo que esta primera camada fuera absolutamente irrepetible.", f1, { toma: { clip: "av02-lento", desde: 2 }, en: 1.6, dur: 2.0 }),
+    pao(75.0, 83.6, "Estoy inmensamente orgullosa de ustedes, no solamente por los profesionales en los que se están convirtiendo, sino por las maravillosas personas que son.", f1),
+    pao(122.55, 133.25, "Y a ustedes, mis queridos alumnos, quiero pedirles algo: no se detengan acá. Estudien, investiguen, atrévanse y nunca pierdan la humildad.", f2, { toma: { clip: "cv04-lento", desde: 3 }, en: 5.0, dur: 2.6 }),
+    pao(136.6, 147.0, "Que la ciencia sea siempre su fundamento, que la ética guíe sus decisiones y que la seguridad de sus pacientes siempre esté por encima de todo.", f2),
+    pao(148.4, 151.6, "Fundamentalmente, nunca pierdan la sensibilidad humana.", f2),
+    pao(205.95, 215.15, "Hoy ustedes se llevan un diploma, pero yo me llevo algo que no se puede enmarcar ni colgar en la pared: su cariño y el enorme privilegio de haber sido su directora.", f3, { toma: { clip: "dv04", desde: 8 }, en: 2.4, dur: 2.6 }),
+    pao(224.5, 229.05, "Chicos: lo que se sueña se construye, y lo que se construye se logra. Ahora sí…", f3),
+    {
+      voz: { src: "pv01.wav", desde: 229.65, hasta: 235.0, texto: "", subtitulos: false },
+      tomas: [{ clip: "pv01_20", desde: 209.65, foco: f3, mov: "out" }],
+      titulo: { lineas: [{ t: "¡Felicitaciones!", estilo: "serifNeon", tam: 130 }], y: 1250, at: 0.3 },
+    },
+  ],
+  cierre: { lineas: [{ t: "Diplomatura en", estilo: "fuerte", tam: 64 }, { t: "Medicina Estética", estilo: "serifNeon", tam: 104 }], sub: "Universidad Kennedy · Primera camada 2026" },
+};
+
+export const KENNEDY = [practicosDia1, practicosDia3, discurso, colacion, discursoPaola];
