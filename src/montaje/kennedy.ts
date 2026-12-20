@@ -83,11 +83,11 @@ export const practicosDia3: MontajeConfig = {
   tramos: [
     { dur: 2.6, tomas: [{ clip: "cv04-lento", desde: 2 }], titulo: { lineas: [{ t: "Prácticos", estilo: "fuerte", tam: 96 }, { t: "Día 3", estilo: "serifNeon", tam: 200 }], y: 1250, at: 0.2 } },
     { dur: 2.0, tomas: [{ foto: "c01", mov: "in", foco: { x: 0.45, y: 0.4 } }] },
-    { dur: 2.6, tomas: [{ clip: "cv14-lento", desde: 6 }], titulo: { lineas: [{ t: "Aparatología", estilo: "neon", tam: 104 }, { t: "en vivo", estilo: "chico" }], y: 760 } },
+    { dur: 2.6, tomas: [{ clip: "cv14-lento", desde: 6 }], titulo: { lineas: [{ t: "Tecnología", estilo: "neon", tam: 110 }, { t: "en vivo", estilo: "chico" }], y: 760 } },
     { dur: 2.0, tomas: [{ foto: "c24", mov: "in", foco: { x: 0.4, y: 0.45 } }] },
     { dur: 2.4, tomas: [{ clip: "cv05-lento", desde: 1 }] },
     { dur: 2.0, tomas: [{ foto: "c12", mov: "izq" }] },
-    { dur: 2.6, tomas: [{ clip: "cv07-lento", desde: 3 }], titulo: { lineas: [{ t: "Láser", estilo: "contorno", tam: 130 }, { t: "y tecnología", estilo: "chico" }], y: 1250 } },
+    { dur: 2.6, tomas: [{ clip: "cv07-lento", desde: 3 }], titulo: { lineas: [{ t: "LP-HIFU", estilo: "contorno", tam: 130 }, { t: "ultrasonido focalizado de alta intensidad", estilo: "chico", tam: 40 }, { t: "de pulsos largos", estilo: "chico", tam: 40 }], y: 1250 } },
     { dur: 2.0, tomas: [{ foto: "c04", mov: "out" }] },
     { dur: 2.4, tomas: [{ clip: "cv09-lento", desde: 8 }] },
     { dur: 2.0, tomas: [{ foto: "c16", mov: "in" }] },
