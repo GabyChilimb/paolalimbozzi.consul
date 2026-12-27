@@ -56,6 +56,7 @@ export type ReelConfig = {
   broll?: { src: string; at: Anchor; to: Anchor; from?: number }[];
   cta?: { at: Anchor; kicker: string; button: string; sub?: string };
   end: { parts: Part[]; sub?: string };
-  music: { preset: string; seed?: number };
+  music?: { preset: string; seed?: number }; // sin música: solo voz y efectos
+  sfxScale?: number; // multiplica el volumen de todos los efectos (p. ej. 0.35 = muy suaves)
   musicFile?: string; // archivo de música en la carpeta del reel (por defecto musica.m4a)
 };

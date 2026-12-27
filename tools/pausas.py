@@ -111,6 +111,9 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as kf:
     json.dump(nuevo, kf)
 subprocess.run([py, "-I", "tools/voz.py", audio, f"{out_dir}/voz.wav", cfg_path, perfil, kf.name], check=True, capture_output=True)
 os.unlink(kf.name)
-preset = re.search(r'preset:\s*"(\w+)"', src).group(1)
+pm = re.search(r'preset:\s*"(\w+)"', src)
+if not pm:
+    print("sin música"); sys.exit(0)
+preset = pm.group(1)
 seed = re.search(r"seed:\s*(\d+)", src)
 subprocess.run([py, "-I", "tools/banco_sonido.py", "musica", preset, f"{total + 4.5:.1f}", f"{out_dir}/musica.m4a", seed.group(1) if seed else "0"], check=True)

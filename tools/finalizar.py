@@ -27,6 +27,9 @@ open(cfg_path, "w").write(src)
 total = sum(float(b) - float(a) for a, b in re.findall(r"\[([\d.]+), ([\d.]+)\]", keep))
 print(header)
 
-preset = re.search(r'preset:\s*"(\w+)"', src).group(1)
+pm = re.search(r'preset:\s*"(\w+)"', src)
+if not pm:
+    print("sin música"); sys.exit(0)
+preset = pm.group(1)
 seed = re.search(r"seed:\s*(\d+)", src)
 subprocess.run([py, "-I", "tools/banco_sonido.py", "musica", preset, f"{total + 4.5:.1f}", f"{out_dir}/musica.m4a", seed.group(1) if seed else "0"], check=True)

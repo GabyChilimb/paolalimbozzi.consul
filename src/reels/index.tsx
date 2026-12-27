@@ -36,10 +36,11 @@ import { vcDisolver, vcDisolverB } from "./configs/vc-disolver";
 import { vcSurco, vcSurcoB } from "./configs/vc-surco";
 import { acActualizarse, acActualizarseB } from "./configs/ac-actualizarse";
 import { acPreparado, acPreparadoB } from "./configs/ac-preparado";
+import { DIC } from "./configs/dic-index";
 import { END_HOLD, Reel } from "./engine/Reel";
 import { ReelConfig } from "./engine/types";
 
-export const REELS: ReelConfig[] = [consul1, consul2, consul3, consul4, consul5, consul6, consul7, consul8, bruja, miedoArrugas, halloween, academyFullFace, academyLabios, academyRinomodelacion, academyTecnica, academyAntesDeIniciar, academyContraccion, academyMentoniano, academyFosaTemporal, academyMascara, diploMedicina, diploOdonto, consul5b, academyCongresoBrasil, academyCongresoDia2, vcFiestas, vcFiestasB, vcOjeras, vcOjerasB, vcCuello, vcCuelloB, vcOzempic, vcOzempicB, vcMedico, vcMedicoB, vcDisolver, vcDisolverB, vcSurco, vcSurcoB, acActualizarse, acActualizarseB, acPreparado, acPreparadoB];
+export const REELS: ReelConfig[] = [consul1, consul2, consul3, consul4, consul5, consul6, consul7, consul8, bruja, miedoArrugas, halloween, academyFullFace, academyLabios, academyRinomodelacion, academyTecnica, academyAntesDeIniciar, academyContraccion, academyMentoniano, academyFosaTemporal, academyMascara, diploMedicina, diploOdonto, consul5b, academyCongresoBrasil, academyCongresoDia2, vcFiestas, vcFiestasB, vcOjeras, vcOjerasB, vcCuello, vcCuelloB, vcOzempic, vcOzempicB, vcMedico, vcMedicoB, vcDisolver, vcDisolverB, vcSurco, vcSurcoB, acActualizarse, acActualizarseB, acPreparado, acPreparadoB, ...DIC];
 
 const ReelById: React.FC<{ id: string }> = ({ id }) => <Reel cfg={REELS.find((r) => r.id === id)!} />;
 

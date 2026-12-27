@@ -10,7 +10,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // Voz + música que baja cuando hay voz + efectos (public/sfx).
 export const Soundtrack: React.FC<{
   voice: string;
-  music: string;
+  music?: string;
   segments: Segment[];
   events: SfxEvent[];
   underVoice?: number;
@@ -44,7 +44,7 @@ export const Soundtrack: React.FC<{
   return (
     <>
       <Audio src={staticFile(voice)} />
-      <Audio src={staticFile(music)} volume={(f) => musicVolume(f / fps)} />
+      {music && <Audio src={staticFile(music)} volume={(f) => musicVolume(f / fps)} />}
       {events.map((e, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(e.at * fps))} durationInFrames={Math.round(4 * fps)} layout="none">
           <Audio src={staticFile(`${sfxDir}/${e.sfx}.wav`)} volume={e.volume} />
