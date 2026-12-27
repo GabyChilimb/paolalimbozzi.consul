@@ -11,8 +11,15 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 49.62, end: 52.78, text: "Sin presión: la idea es que salgas sabiendo qué necesitás." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 6 tramos, 19.87s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [7.167, 11.333],
+  [17.567, 18.633],
+  [18.833, 21.467],
+  [28.667, 32.667],
+  [39.533, 44.600],
+  [49.900, 52.833],
+];
 
 export const dic4e95: ReelConfig = {
   ...dicBase,
@@ -35,7 +42,7 @@ export const dic4e95: ReelConfig = {
         { text: "Lo que te molesta", at: { word: "molesta" } },
       ],
     },
-    { kind: "stamp", at: { word: "esperar" }, text: "Son para vos", icon: "check" },
+    { kind: "stamp", at: { word: "esperar" }, to: { word: "esperar", offset: 1.1 }, text: "Si son para vos", icon: "check" },
     { kind: "card", at: { word: "opción" }, eyebrow: "Si no lo son", parts: ["Vemos otra ", { em: "opción" }] },
     { kind: "big", at: { word: "presión" }, parts: ["Sin ", { em: "presión" }] },
   ],

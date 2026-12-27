@@ -19,8 +19,19 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 151.94, end: 154.99, text: "y cada paciente sabe que me puede escribir y lo resolvemos." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 10 tramos, 47.97s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [25.033, 28.167],
+  [47.767, 54.800],
+  [81.733, 87.700],
+  [90.567, 100.533],
+  [103.733, 105.500],
+  [105.800, 113.567],
+  [115.867, 118.400],
+  [136.033, 139.300],
+  [143.067, 146.367],
+  [151.867, 155.100],
+];
 
 export const dic42c8: ReelConfig = {
   ...dicBase,
@@ -34,11 +45,13 @@ export const dic42c8: ReelConfig = {
   hook: { eyebrow: "Papada", parts: ["Mitos y ", { em: "verdades" }], to: { word: "papada", offset: 0.5 } },
   callouts: [
     {
-      kind: "versus",
+      kind: "list",
       at: { word: "lipolíticos" },
-      left: "Lipolíticos: hasta 1 año",
-      right: "MELA / endoláser: toda la vida",
-      rightAt: { word: "endoláser" },
+      title: ["¿Cuánto ", { em: "dura" }, "?"],
+      items: [
+        { text: "Lipolíticos: hasta 1 año", at: { word: "lipolíticos" } },
+        { text: "MELA / endoláser: toda la vida", at: { word: "endoláser" } },
+      ],
     },
     { kind: "stamp", at: { word: "anestesia" }, text: "Con anestesia", icon: "check" },
     { kind: "number", at: { word: "sesiones", after: 92 }, value: "6–8", label: "sesiones con lipolíticos" },

@@ -14,15 +14,24 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 246.84, end: 250.67, text: "Antes de gastar en algo que no sirve, conviene saber qué celulitis tenés." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 8 tramos, 26.20s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [1.833, 5.933],
+  [28.200, 35.067],
+  [37.167, 38.967],
+  [95.933, 99.633],
+  [135.967, 136.733],
+  [137.067, 138.267],
+  [198.100, 201.867],
+  [246.767, 250.767],
+];
 
 export const dic52f3: ReelConfig = {
   ...dicBase,
   id: "Dic52F3",
   title: "dra-celulitis-mitos-y-verdades",
   dir: "dic-52F3",
-  face: { x: 0.5, y: 0.25 },
+  face: { x: 0.5, y: 0.3 },
   raw: RAW_SEGMENTS,
   keep: KEEP,
   keywords: ["mito", "mentira", "peso", "delgadas", "hormonas", "genética", "circulación", "crema", "cremas", "solas", "solución", "tratamiento", "constancia", "celulitis"],
