@@ -12,8 +12,15 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 160.61, end: 165.45, text: "No es lo mismo la celulitis de tu amiga: este es el tratamiento que vos necesitás." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 6 tramos, 33.00s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [27.133, 30.467],
+  [43.267, 49.333],
+  [82.467, 87.633],
+  [112.933, 119.433],
+  [127.933, 135.033],
+  [160.700, 165.533],
+];
 
 export const dicccc5: ReelConfig = {
   ...dicBase,

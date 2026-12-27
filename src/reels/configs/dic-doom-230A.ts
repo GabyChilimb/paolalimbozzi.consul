@@ -18,8 +18,23 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 181.81, end: 184.33, text: "Guardá este reel y pedí tu evaluación." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 14 tramos, 44.23s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [24.833, 26.867],
+  [29.867, 33.067],
+  [38.633, 40.633],
+  [44.800, 48.833],
+  [52.800, 56.500],
+  [84.600, 88.333],
+  [92.200, 96.133],
+  [99.033, 102.467],
+  [124.800, 133.000],
+  [140.533, 144.467],
+  [167.900, 170.700],
+  [170.767, 171.467],
+  [181.733, 182.967],
+  [183.133, 184.433],
+];
 
 export const dicdoom230a: ReelConfig = {
   ...dicBase,

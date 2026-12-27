@@ -15,8 +15,18 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 173.5, end: 175.86, text: "Prefiero que lo sepas antes y no te asustes después." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 9 tramos, 32.77s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [17.167, 18.833],
+  [19.133, 21.900],
+  [30.867, 38.300],
+  [43.333, 46.867],
+  [147.667, 151.367],
+  [151.567, 154.800],
+  [155.167, 158.633],
+  [165.033, 169.533],
+  [173.467, 175.933],
+];
 
 export const dica273: ReelConfig = {
   ...dicBase,

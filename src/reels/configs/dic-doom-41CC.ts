@@ -22,8 +22,23 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 279.05, end: 280.37, text: "te espero para una evaluación." },
 ];
 
-// KEEP: (tools/finalizar.py)
-const KEEP: [number, number][] = [];
+// KEEP: 14 tramos, 59.83s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [22.067, 28.533],
+  [30.900, 32.100],
+  [58.067, 64.833],
+  [81.133, 87.033],
+  [132.133, 138.200],
+  [144.333, 147.167],
+  [153.467, 156.800],
+  [161.600, 167.600],
+  [177.867, 183.000],
+  [220.867, 225.700],
+  [230.467, 233.933],
+  [239.667, 243.133],
+  [275.767, 278.667],
+  [279.000, 280.467],
+];
 
 export const dicdoom41cc: ReelConfig = {
   ...dicBase,
@@ -57,7 +72,7 @@ export const dicdoom41cc: ReelConfig = {
         { text: "Biorregeneración", at: { word: "biorregeneración" } },
       ],
     },
-    { kind: "stamp", at: { word: "ojo" }, text: "Sin hábitos no hay milagros", icon: "alert" },
+    { kind: "stamp", at: { word: "tratamiento", after: 60 }, text: "Sin hábitos no hay milagros", icon: "alert" },
     { kind: "quote", at: { word: "ética" }, parts: ["Ordenar la base ", { em: "primero" }] },
     { kind: "card", at: { word: "revertir" }, eyebrow: "¿Qué es más difícil?", parts: ["Daño solar ", { em: "o falta de constancia" }] },
   ],
