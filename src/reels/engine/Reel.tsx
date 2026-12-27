@@ -769,7 +769,7 @@ const CalloutView: React.FC<{ w: Win; look: Look; cfg: ReelConfig }> = ({ w, loo
       );
     case "number": {
       const p = prog(t, from, 0.9);
-      const num = parseFloat(c.value.replace(/[^\d.]/g, ""));
+      const num = parseFloat((c.value.match(/[\d.]+/) ?? [""])[0]);
       const shown = isNaN(num) ? c.value : c.value.replace(/[\d.]+/, String(Math.round(num * p)));
       return wrap(
         TOP,
