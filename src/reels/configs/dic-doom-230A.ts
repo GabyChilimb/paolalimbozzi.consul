@@ -5,7 +5,8 @@ import { dicBase } from "./dic-comun";
 // Doom e Iron Man (1): cuando los universos chocan… en la piel pasa algo parecido.
 const RAW_SEGMENTS: Segment[] = [
   { start: 24.88, end: 26.78, text: "En Avengers: Doomsday," },
-  { start: 29.95, end: 32.96, text: "cuando los universos chocan, el caos es inevitable." },
+  { start: 29.95, end: 31.87, text: "cuando los universos chocan," },
+  { start: 33.18, end: 35.05, text: "el caos es inevitable." },
   { start: 38.69, end: 40.55, text: "En la piel pasa algo parecido:" },
   { start: 44.86, end: 48.72, text: "estrés, sol, hormonas, y el colágeno se pierde." },
   { start: 52.87, end: 56.4, text: "Distintas capas tirando para lados distintos." },
@@ -18,10 +19,11 @@ const RAW_SEGMENTS: Segment[] = [
   { start: 181.81, end: 184.33, text: "Guardá este reel y pedí tu evaluación." },
 ];
 
-// KEEP: 14 tramos, 44.23s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+// KEEP: 15 tramos, 45.07s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
 const KEEP: [number, number][] = [
   [24.833, 26.867],
-  [29.867, 33.067],
+  [29.867, 31.800],
+  [33.133, 34.933],
   [38.633, 40.633],
   [44.800, 48.833],
   [52.800, 56.500],
