@@ -1,0 +1,122 @@
+import { Segment } from "../../lib/timeline";
+import { ReelConfig } from "../engine/types";
+import { dicBase } from "./dic-comun";
+
+// Fin de año 2026: balance del año y deseos para 2027 (brindis).
+const RAW_SEGMENTS: Segment[] = [
+  { start: 1.33, end: 4.87, text: "Si tuviera que definir este 2026 en una sola palabra," },
+  { start: 5.06, end: 6.93, text: "elegiría: crecimiento." },
+  { start: 7.63, end: 11.84, text: "Fue un año de desafíos, de aprendizajes, de decisiones difíciles," },
+  { start: 12.37, end: 16.05, text: "de sueños cumplidos y otros tantos que recién comienzan." },
+  { start: 16.74, end: 19.76, text: "Un año en el que tuve el privilegio de seguir haciendo lo que amo:" },
+  { start: 19.94, end: 21.57, text: "acompañar a mis pacientes," },
+  { start: 21.87, end: 23.32, text: "compartir conocimientos," },
+  { start: 23.53, end: 24.67, text: "cruzar fronteras" },
+  { start: 24.98, end: 28.05, text: "y formar a una nueva generación de profesionales." },
+  { start: 28.89, end: 38.17, text: "Este año hicimos historia con nuestra primera camada de egresados de la Diplomatura de Medicina Estética y Regenerativa de la Universidad Kennedy." },
+  { start: 39.17, end: 43.26, text: "Y detrás de cada logro hubo mucho esfuerzo, sacrificios," },
+  { start: 43.45, end: 44.47, text: "horas de estudio," },
+  { start: 44.85, end: 45.67, text: "emociones" },
+  { start: 45.91, end: 47.63, text: "y una familia que me acompaña en el camino." },
+  { start: 49.0, end: 50.98, text: "Gracias a mis pacientes por elegirme." },
+  { start: 51.47, end: 53.79, text: "Gracias a mis alumnos por inspirarme." },
+  { start: 54.73, end: 59.85, text: "Gracias a mis colegas, a las instituciones y empresas, por confiar en mis proyectos." },
+  { start: 60.58, end: 63.84, text: "Y gracias a la vida por permitirme seguir soñando." },
+  { start: 64.62, end: 71.9, text: "El 2027 llega con nuevos destinos, nuevos desafíos internacionales y proyectos que me llenan de ilusión." },
+  { start: 72.6, end: 75.9, text: "Deseo que este nuevo año nos encuentre con salud," },
+  { start: 76.56, end: 77.21, text: "con amor," },
+  { start: 77.82, end: 82.4, text: "con propósito y con la valentía de ir detrás de nuestros sueños," },
+  { start: 82.92, end: 89.57, text: "porque siempre, siempre estamos a tiempo de reinventarnos, de crecer y de volver a empezar." },
+  { start: 90.59, end: 94.14, text: "Feliz 2027 y gracias por ser parte de mi historia." },
+];
+
+// KEEP: 22 tramos, 83.80s · pausas internas recortadas (tools/pausas.py) · perfil de voz "media"
+const KEEP: [number, number][] = [
+  [1.267, 7.067],
+  [7.567, 11.967],
+  [12.300, 16.167],
+  [16.667, 21.700],
+  [21.800, 24.767],
+  [24.900, 28.200],
+  [28.800, 38.267],
+  [39.100, 44.567],
+  [44.767, 47.800],
+  [48.933, 51.100],
+  [51.400, 53.900],
+  [54.667, 58.400],
+  [58.467, 59.967],
+  [60.500, 63.967],
+  [64.533, 72.000],
+  [72.533, 76.067],
+  [76.500, 77.333],
+  [77.767, 80.467],
+  [80.633, 82.500],
+  [82.867, 88.433],
+  [88.533, 89.700],
+  [90.500, 94.467],
+];
+
+export const finFindeano: ReelConfig = {
+  ...dicBase,
+  id: "FinFindeano",
+  title: "dra-fin-de-ano-2026",
+  dir: "fin-findeano",
+  face: { x: 0.45, y: 0.3 },
+  raw: RAW_SEGMENTS,
+  keep: KEEP,
+  keywords: ["2026", "crecimiento", "desafíos", "aprendizajes", "sueños", "amo", "pacientes", "conocimientos", "fronteras", "generación", "historia", "egresados", "Kennedy", "esfuerzo", "familia", "elegirme", "inspirarme", "proyectos", "vida", "2027", "destinos", "internacionales", "ilusión", "salud", "amor", "propósito", "valentía", "reinventarnos", "crecer", "empezar"],
+  hook: { eyebrow: "Fin de año", parts: ["Mi 2026 en ", { em: "una palabra" }], to: { word: "palabra", offset: 0.3 } },
+  callouts: [
+    { kind: "full", at: { word: "crecimiento", offset: -0.15 }, to: { word: "desafíos", offset: -0.4 }, eyebrow: "2026 en una palabra", parts: [{ em: "Crecimiento" }] },
+    {
+      kind: "list",
+      at: { word: "desafíos" },
+      title: ["Un año de"],
+      items: [
+        { text: "Desafíos", at: { word: "desafíos" } },
+        { text: "Aprendizajes", at: { word: "aprendizajes" } },
+        { text: "Decisiones difíciles", at: { word: "decisiones" } },
+        { text: "Sueños cumplidos", at: { word: "sueños" } },
+      ],
+    },
+    {
+      kind: "list",
+      at: { word: "pacientes" },
+      title: ["Lo que ", { em: "amo" }],
+      items: [
+        { text: "Acompañar pacientes", at: { word: "pacientes" } },
+        { text: "Compartir conocimientos", at: { word: "conocimientos" } },
+        { text: "Cruzar fronteras", at: { word: "fronteras" } },
+        { text: "Formar profesionales", at: { word: "generación" } },
+      ],
+    },
+    { kind: "full", at: { word: "historia" }, to: { word: "Kennedy", offset: 0.9 }, eyebrow: "Hicimos historia", big: "1ra", parts: ["camada de ", { em: "egresados" }], sub: "Diplomatura en Medicina Estética y Regenerativa · Universidad Kennedy" },
+    { kind: "card", at: { word: "esfuerzo" }, eyebrow: "Detrás de cada logro", parts: ["Esfuerzo, estudio y ", { em: "familia" }] },
+    {
+      kind: "list",
+      at: { word: "elegirme" },
+      title: [{ em: "Gracias" }],
+      items: [
+        { text: "A mis pacientes", at: { word: "elegirme" } },
+        { text: "A mis alumnos", at: { word: "inspirarme" } },
+        { text: "A colegas, instituciones y empresas", at: { word: "colegas" } },
+      ],
+    },
+    { kind: "quote", at: { word: "vida" }, parts: ["Gracias a la vida por ", { em: "seguir soñando" }] },
+    { kind: "full", at: { word: "2027" }, to: { word: "ilusión", offset: 0.5 }, big: "2027", parts: ["Nuevos ", { em: "destinos" }], sub: "Desafíos internacionales · proyectos que ilusionan" },
+    {
+      kind: "list",
+      at: { word: "salud" },
+      title: ["Te deseo"],
+      items: [
+        { text: "Salud", at: { word: "salud" } },
+        { text: "Amor", at: { word: "amor" } },
+        { text: "Propósito", at: { word: "propósito" } },
+        { text: "Valentía", at: { word: "valentía" } },
+      ],
+    },
+    { kind: "big", at: { word: "reinventarnos" }, parts: ["Siempre estamos ", { em: "a tiempo" }] },
+    { kind: "full", at: { word: "Feliz" }, to: { word: "historia", after: 85, offset: 0.6 }, big: "2027", parts: ["¡Feliz ", { em: "año nuevo" }, "!"], sub: "Gracias por ser parte de mi historia" },
+  ],
+  end: { parts: ["¡Feliz ", { em: "2027" }, "!"] },
+};

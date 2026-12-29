@@ -9,6 +9,8 @@ export type Part = string | { em: string };
 export type Callout =
   // Frase enorme al centro, oscurece el video y hace zoom de énfasis.
   | { kind: "big"; at: Anchor; to?: Anchor; parts: Part[]; eyebrow?: string }
+  // Pantalla completa de motion graphics (tapa el video; la voz sigue).
+  | { kind: "full"; at: Anchor; to?: Anchor; eyebrow?: string; parts: Part[]; sub?: string; big?: string }
   // Tarjeta en la parte superior.
   | { kind: "card"; at: Anchor; to?: Anchor; eyebrow?: string; parts: Part[]; sub?: string }
   // Sello girado (NO, OJO, CLAVE…).

@@ -699,6 +699,45 @@ const CalloutView: React.FC<{ w: Win; look: Look; cfg: ReelConfig }> = ({ w, loo
         </AbsoluteFill>
       );
     }
+    case "full": {
+      // Entra y sale con un círculo que se abre/cierra; fondo animado con anillos y partículas.
+      const inP = prog(t, from - 0.05, 0.45);
+      const outP = prog(t, to, 0.3);
+      const r = 140 * inP * (1 - outP);
+      const local = t - from;
+      const a1 = look.accent, a2 = (look as unknown as { accent2?: string }).accent2 ?? look.accent;
+      const pts = Array.from({ length: 26 }, (_, i) => {
+        const sx = (Math.sin(i * 12.9898) * 43758.5453) % 1, sy = (Math.sin(i * 78.233) * 12345.678) % 1;
+        const x = (Math.abs(sx) * 1080 + local * (20 + (i % 5) * 9)) % 1080;
+        const y = (Math.abs(sy) * 1920 - local * (60 + (i % 7) * 18) + 1920 * 4) % 1920;
+        return { x, y, s: 4 + (i % 4) * 3, o: 0.25 + (i % 3) * 0.2 };
+      });
+      return (
+        <AbsoluteFill style={{ clipPath: `circle(${r}% at 50% 48%)` }}>
+          <AbsoluteFill style={{ background: "#0E0C0B" }} />
+          <AbsoluteFill style={{ background: `radial-gradient(circle at ${50 + 12 * Math.sin(local * 0.7)}% ${40 + 8 * Math.cos(local * 0.6)}%, ${a1}55 0%, #14110F 55%, #0A0908 100%)` }} />
+          <AbsoluteFill style={{ background: `linear-gradient(${120 + local * 25}deg, ${a2}30, transparent 45%, ${a1}26 80%)` }} />
+          {[0, 1, 2].map((k) => (
+            <div key={k} style={{ position: "absolute", left: 540 - (380 + k * 170), top: 900 - (380 + k * 170), width: 2 * (380 + k * 170), height: 2 * (380 + k * 170), borderRadius: "50%",
+              border: `${3 - k}px solid ${k === 1 ? a2 : a1}`, opacity: 0.35 - k * 0.08, transform: `rotate(${local * (18 - k * 7)}deg) scale(${0.85 + 0.15 * springy(t, from + k * 0.08)})`, borderStyle: k === 2 ? "dashed" : "solid" }} />
+          ))}
+          {pts.map((q, i) => (
+            <div key={i} style={{ position: "absolute", left: q.x, top: q.y, width: q.s, height: q.s, borderRadius: "50%", background: i % 2 ? a1 : "#FFFFFF", opacity: q.o * inP, boxShadow: `0 0 ${q.s * 3}px ${a1}` }} />
+          ))}
+          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: 70, transform: `scale(${1.08 - 0.08 * springy(t, from)}) translateY(${-30 * outP}px)`, filter: `blur(${8 * (1 - inP) + 10 * outP}px)` }}>
+            {c.eyebrow && <Eyebrow text={c.eyebrow} look={look} color={a1} at={from + 0.1} />}
+            {c.big && (
+              <div style={{ fontFamily: look.titleFont, fontWeight: 800, fontSize: c.big.length > 4 ? 220 : 300, lineHeight: 1, color: "#FFFFFF", letterSpacing: -6,
+                textShadow: `0 0 60px ${a1}88`, opacity: prog(t, from + 0.05, 0.4), transform: `translateY(${40 * (1 - springy(t, from + 0.05))}px)` }}>{c.big}</div>
+            )}
+            <div style={{ marginTop: c.big ? 30 : 0 }}>
+              <TitleText parts={c.parts} at={from + (c.big ? 0.35 : 0.15)} look={look} size={look.titleUpper ? 120 : 104} color="#FFFFFF" stagger={0.07} />
+            </div>
+            {c.sub && <div style={{ fontFamily: '"Inter", sans-serif', fontSize: 38, color: "#FFFFFFCC", marginTop: 26, letterSpacing: 2, textAlign: "center", maxWidth: 900, opacity: prog(t, from + 0.6) }}>{c.sub}</div>}
+          </AbsoluteFill>
+        </AbsoluteFill>
+      );
+    }
     case "card":
       return wrap(
         TOP,
@@ -1038,7 +1077,7 @@ const buildSfx = (cfg: ReelConfig, look: Look, r: ReturnType<typeof useReel>): S
   const ev: SfxEvent[] = [{ at: 0.05, sfx: look.sfx.enter as SfxEvent["sfx"], volume: 0.9 }];
   for (const w of r.wins) {
     const c = w.c;
-    const kind = c.kind === "big" ? look.sfx.big : c.kind === "stamp" ? look.sfx.stamp : c.kind === "note" ? look.sfx.note : look.sfx.enter;
+    const kind = c.kind === "full" ? look.sfx.enter : c.kind === "big" ? look.sfx.big : c.kind === "stamp" ? look.sfx.stamp : c.kind === "note" ? look.sfx.note : look.sfx.enter;
     ev.push({ at: Math.max(0, w.from - (c.kind === "big" || c.kind === "stamp" ? 0 : 0.12)), sfx: kind as SfxEvent["sfx"], volume: 1 });
     if (c.kind === "list") c.items.forEach((it) => ev.push({ at: r.at(it.at), sfx: look.sfx.item as SfxEvent["sfx"], volume: 0.85 }));
     if (c.kind === "versus") ev.push({ at: c.rightAt !== undefined ? r.at(c.rightAt) : w.from + 0.9, sfx: look.sfx.item as SfxEvent["sfx"], volume: 0.85 });
@@ -1073,7 +1112,7 @@ export const Reel: React.FC<{ cfg: ReelConfig }> = ({ cfg }) => {
   const emphasis = r.wins.filter((w) => w.c.kind === "big" || w.c.kind === "stamp").map((w) => w.from);
   // Los subtítulos se ocultan con las frases "big" y, en el estilo pop (subtítulo
   // grande en la zona baja), también con los zócalos y el CTA.
-  const hiders = r.wins.filter((w) => w.c.kind === "big" || (look.captions === "pop" && w.c.kind === "lower"));
+  const hiders = r.wins.filter((w) => w.c.kind === "big" || w.c.kind === "full" || (look.captions === "pop" && w.c.kind === "lower"));
   const hideCaptions = (t: number) =>
     hiders.some((w) => t >= w.from && t <= w.to) || (look.captions === "pop" && !!cfg.cta && t >= r.ctaAt);
   return (
