@@ -9,6 +9,7 @@ import { DURATION_SECONDS as MEDIDA_SECONDS, MedidaJusta } from "./MedidaJusta";
 import { ReelCompositions } from "./reels";
 import { PcCompositions } from "./pc/PcProducto";
 import { MontajeCompositions } from "./montaje";
+import { RecapCompositions } from "./recap";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
       <ReelCompositions />
       <PcCompositions />
       <MontajeCompositions />
+      <RecapCompositions />
       <Composition
         id="MedidaJusta"
         component={MedidaJusta}
